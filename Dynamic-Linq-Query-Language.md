@@ -189,6 +189,40 @@ Property | Type | Description
 `externalCalibration.isLimited` | `Boolean` | Boolean flag specifying whether the last external calibration was a limited calibration.
 `externalCalibration.operator.displayName` | `String` | String representing the name of the operator which performed an external calibration on a third-party asset.
 
+## Notebook Execution
+
+The Notebook Execution service uses Dynamic Linq to filter notebooks and executions.
+
+### Notebooks
+
+The following properties are valid in notebook filter expressions passed to Notebook Execution:
+
+Property | Type | Description
+---- | ---- | ----
+`path` | `String` | String representing the path of the notebook.
+`createdAt` | `DateTime` | ISO-8601 formatted timestamp specifying when the notebook was created.
+`updatedAt` | `DateTime` | ISO-8601 formatted timestamp specifying when the notebook was last modified.
+`parameters` | `Object` | Input parameters of the notebook and their default values. The values may be of any valid JSON type.
+`metadata` | `Object` | Metadata associated with the notebook. Metadata values may be of any valid JSON type.
+
+### Executions
+
+The following properties are valid in execution filter expressions passed to Notebook Execution:
+
+Property | Type | Description
+---- | ---- | ----
+`id` | `String` | String representing the ID of the execution.
+`notebookPath` | `String` | The path of the notebook associated with this execution.
+`parameters` | `Object` | Input parameters of the notebook. The values may be of any valid JSON type.
+`executionHash` | `String` | String representing the hash of this execution.
+`timeout` | `Int32` | The number of seconds the execution runs before it aborts if uncompleted.
+`status` | `Enum` | String enum representing the status of the execution. Possible values are QUEUED, IN_PROGRESS, FAILED, SUCCEEDED, CANCELED, and TIMED_OUT.
+`queuedAt` | `DateTime` | ISO-8601 formatted timestamp specifying when the notebook execution was queued.
+`startedAt` | `DateTime` | ISO-8601 formatted timestamp specifying when the notebook execution was started.
+`completedAt` | `DateTime` | ISO-8601 formatted timestamp specifying when the notebook execution was completed.
+`exception` | `String` | String containing exception information.
+`result` | `Object` | Object containing the result of the executed notebook. The values may be of any valid JSON type.
+
 ## Systems Management
 
 The Systems Management services use Dynamic Linq to filter jobs and systems.
@@ -205,7 +239,7 @@ Property | Type | Description
 `lastUpdatedTimestamp` | `DateTime` | ISO-8601 formatted timestamp string specifying the last date the job was updated.
 `dispatchedTimestamp` | `DateTime` | ISO-8601 formatted timestamp string specifying the date when the job was actually sent to the system.
 `state` | `String` | String representing the state of the job.
-`metadata` | `Object` | Object containg the the metadata of job. Example: metadata.queued
+`metadata` | `Object` | Object containg the metadata of the job. Example: metadata.queued
 `config.user` | `String` | String representing the user who created the job.
 `config.tgt` | `List<String>` | List of strings representing the targeted systems. Example: config.tgt.Contains("id")
 `config.fun` | `List<String>` | List of strings representing the functions to be executed within the job. Example: config.fun.Contains("nisysmgmt.set_blackout")
