@@ -311,16 +311,20 @@ Property | Type | Description
 `updatedAt` | `DateTime` | ISO-8601 formatted timestamp specifying when the result was last updated.
 `programName` | `String` | String representing the name of the test program which was executed to produce this result.
 `systemId` | `String` | String representing the ID of the system on which this test was executed.
+`systemAlias` | `String` | The Systems Management alias of the system referred to by `systemId`
 `hostName` | `String` | String representing the host name of the system on which this test was executed.
 `operator` | `String` | String representing the operator of the test result.
 `serialNumber` | `String` | String representing the serial number of the UUT.
 `product` | `String` | String representing the product type of the test.
+`productName` | `String` | The name of the product associated with the test.
 `totalTimeInSeconds` | `Double` | The total time, in seconds, that the test took to execute.
 `keywords` | `List<String>` | Array of user-defined metadata strings associated with the result.
 `properties` | `Dictionary<String, String>` | Dictionary of string key-value pairs of user-defined metadata associated with the result.
 `fileIds` | `List<String>` | An array of string which represent files attached to this test result.
 `startedWithin` | `TimeSpan` | A span of time indicating the difference between when this test started (`startedAt`) and the current server time.
 `updatedWithin` | `TimeSpan` | A span of time indicating the difference between when this test was last updated (`updatedAt`) and the current server time.
+`workspace` | `String` | The ID of the workspace to which the result belongs to.
+`workspaceName` | `String` | The name of the workspace to which the result belongs to.
 
 ### Steps
 
