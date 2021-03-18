@@ -68,8 +68,8 @@ The following keywords are supported in filter expressions.
 keywords.Any(it.Contains"abc")
 ```
 - `null` - A literal representing the absence of a value. `null` may be implicitly converted to any other type.
-- `true` - A constant literal which represents the true boolean value.
-- `false` - A constant literal which represents the false boolean value.
+- `true` - A constant literal which represents the true Boolean value.
+- `false` - A constant literal which represents the false Boolean value.
 
 ## Operators
 
@@ -100,8 +100,17 @@ Base Type | Example | Description
 ---- | ---- | ----
 `String` | `x.Contains("y")` | Checks whether a string contains another string.
 `List` | `x.Contains(y)` | Checks whether a `List` contains a specified member.
-`List` | `x.Any(expr)` | Checks whether a list contains any elements which match a specified condition. The condition is given as a boolean filter expression, `expr`.
-`List` | `x.All(expr)` | Checks whether all elements in a list match a specified condition. The condition is given as a boolean filter expression, `expr`.
+`List` | `x.Any(expr)` | Checks whether a list contains any elements that match a specified condition. The condition is given as a Boolean filter expression, `expr`.
+`List` | `x.All(expr)` | Checks whether all elements in a list match a specified condition. The condition is given as a Boolean filter expression, `expr`.
+
+## Constants
+
+Constant values are supported within queries. The following constants are supported in filter expressions.
+
+Constant | Type | Description
+---- | ---- | ----
+`Math.PI` | `Double` | Represents the mathematical constant _pi_.
+`Math.E` | `Double | Represents the mathematical constant _e_.
 
 ## Best Practices
 
@@ -246,7 +255,7 @@ Property | Type | Description
 `config.arg` | `List<List<Variant>>` | An array of arrays of variable type elements that are arguments to the function specified by the "fun" property. Example: config.arg[0].Contains("test")
 `result.return` | `List<Object>` | An array of objects representing return values for each executed function. Example: result.return[0].Contains("Success")
 `result.retcode` | `List<Int32>` | An array of integers representing code values for each executed function. Example: result.retcode
-`result.success` | `List<Boolean>` | An array of booleans representing success values for each executed function. Example: result.success.Contains(false)
+`result.success` | `List<Boolean>` | An array of Booleans representing success values for each executed function. Example: result.success.Contains(false)
 
 ### Systems
 
@@ -351,3 +360,14 @@ Property | Type | Description
 `startedWithin` | `TimeSpan` | A span of time indicating the difference between when this step started (`startedAt`) and the current server time.
 `updatedWithin` | `TimeSpan` | A span of time indicating the difference between when this step was last updated (`updatedAt`) and the current server time.
 `hasChildren` | `Boolean` | Boolean indicating whether the step has child steps.
+
+### Constants
+
+The following constants are valid in any filter expression passed to Test Monitor:
+
+Constant | Type | Description
+---- | ---- | ----
+`Constants.CurrentDay` | `TimeSpan` | The elapsed time between now and the start of the current day, in the server's timezone.
+`Constants.CurrentWeek` | `TimeSpan` | The elapsed time between now and the start of the current week, in the server's timezone.
+`Constants.CurrentMonth` | `TimeSpan` | The elapsed time between now and the start of the current month, in the server's timezone.
+`Constants.CurrentYear` | `TimeSpan` | The elapsed time between now and the start of the current year, in the server's timezone.
