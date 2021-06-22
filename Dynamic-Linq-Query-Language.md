@@ -65,7 +65,7 @@ The following keywords are supported in filter expressions.
 
 - `it` - Represents the current instance, depending on the scope of the expression. This is commonly used in `Any()` expressions, for example: 
 ```
-keywords.Any(it.Contains"abc")
+keywords.Any(it.Contains("abc"))
 ```
 - `null` - A literal representing the absence of a value. `null` may be implicitly converted to any other type.
 - `true` - A constant literal which represents the true Boolean value.
