@@ -78,7 +78,7 @@ The following operators are supported in filter expressions.
 Name | Example | Description
 ---- | ---- | ----
 Logical AND | `x and y`, `x && y` | Logical AND between two expressions. The expressions must be of type `Boolean`.
-Logical OR | `x or y`, `x || y` | Logical OR between two expressions. The expressions must be of type `Boolean`.
+Logical OR | `x or y`, <code>x &#124;&#124; y</code> | Logical OR between two expressions. The expressions must be of type `Boolean`.
 Logical Negation | `!x` | Negates a logical expression. The expression must be of type `Boolean`.
 Equals | `x = y`, `x == y` | Compares two expressions for equality.
 Not Equals | `x != y` | Compares two expressions for inequality.
@@ -324,7 +324,8 @@ Property | Type | Description
 `hostName` | `String` | String representing the host name of the system on which this test was executed.
 `operator` | `String` | String representing the operator of the test result.
 `serialNumber` | `String` | String representing the serial number of the UUT.
-`product` | `String` | String representing the product type of the test.
+~~`product`~~ | ~~`String`~~ | ~~String representing the product type of the test.~~ Deprecated and replaced by `partNumber`.
+`partNumber` | `String` | String representing the part number of the device under test.
 `productName` | `String` | The name of the product associated with the test.
 `totalTimeInSeconds` | `Double` | The total time, in seconds, that the test took to execute.
 `keywords` | `List<String>` | Array of user-defined metadata strings associated with the result.
