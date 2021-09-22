@@ -303,9 +303,9 @@ Property | Type | Description
 `name` | `String` | String representing the name of the product.
 `family` | `String` | String representing the product family of the product.
 `updatedAt` | `DateTime` | ISO-8601 formatted timestamp specifying when the product was last updated.
-`keywords` | `List<String>` | Array of user-defined metadata strings associated with the product.
+`keywords` | `String[]` | Array of user-defined metadata strings associated with the product.
 `properties` | `Dictionary<String, String>` | Dictionary of string key-value pairs of user-defined metadata associated with the product.
-`fileIds` | `List<String>` | An array of string which represent files attached to this product.
+`fileIds` | `String[]` | An array of string which represent files attached to this product.
 
 ### Results
 
@@ -328,9 +328,9 @@ Property | Type | Description
 `partNumber` | `String` | String representing the part number of the device under test. 
 `productName` | `String` | The name of the product associated with the test. This property only supports comparison operators, such as ==, !=, and >. Methods such as Contains() or Any() are not supported.
 `totalTimeInSeconds` | `Double` | The total time, in seconds, that the test took to execute.
-`keywords` | `List<String>` | Array of user-defined metadata strings associated with the result.
+`keywords` | `String[]` | Array of user-defined metadata strings associated with the result.
 `properties` | `Dictionary<String, String>` | Dictionary of string key-value pairs of user-defined metadata associated with the result.
-`fileIds` | `List<String>` | An array of string which represent files attached to this test result.
+`fileIds` | `String[]` | An array of string which represent files attached to this test result.
 `startedWithin` | `TimeSpan` | A span of time indicating the difference between when this test started (`startedAt`) and the current server time.
 `updatedWithin` | `TimeSpan` | A span of time indicating the difference between when this test was last updated (`updatedAt`) and the current server time.
 `workspace` | `String` | The ID of the workspace to which the result belongs to.
@@ -353,8 +353,8 @@ Property | Type | Description
 `totalTimeInSeconds` | `Double` | The total time, in seconds, that the step took to execute.
 `startedAt` | `DateTime` | ISO-8601 formatted timestamp specifying when the step started.
 `updatedAt` | `DateTime` | ISO-8601 formatted timestamp specifying when the step was last updated.
-`inputs` | `List<NamedValue>` | List of objects, each with a String `name` and a variant `value`, representing the parameters of the test step.
-`outputs` | `List<NamedValue>` | List of objects, each with a String `name` and a variant `value`, representing the outputs of the test step.
+`inputs` | `NamedValue[]` | Array of objects, each with a String `name` and a variant `value`, representing the parameters of the test step.
+`outputs` | `NamedValue[]` | Array of objects, each with a String `name` and a variant `value`, representing the outputs of the test step.
 `dataModel` | `String` | String representing the structure of the associated data object.
 `data.text` | `String` | String containing custom text associated with this step.
 `data.parameters` | `List<Dictionary<String, String>>` | A list of sets of string key-value pairs containing custom metadata such as limits and measurements.
