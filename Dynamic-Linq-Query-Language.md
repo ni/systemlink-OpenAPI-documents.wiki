@@ -276,7 +276,7 @@ Property | Type | Description
 `grains.lastUpdatedTimestamp` | `DateTime` | ISO-8601 formatted timestamp string specifying the last date the system grains were updated.
 `grains.data` | `Dictionary<String, Object>` | Dictionary of string to object representing general information about the system. Example: grains.data.os == "Windows"
 `packages.lastUpdatedTimestamp` | `DateTime` | ISO-8601 formatted timestamp string specifying the last date the system installed packages were updated.
-`packages.data` | `Dictionary<String, Variant>` | Dictionary representing software packages installed on the system. Example: packages.data.ni-package-manager-upgrader.version: String representing the installed version of ni-package-manager-upgrader package.
+`packages.data` | `Dictionary<String, Variant>` | Dictionary representing software packages installed on the system. Example: packages.data[\"ni-package-manager-upgrader\"].version: String representing the installed version of ni-package-manager-upgrader package.
 `feeds.lastUpdatedTimestamp` | `DateTime` | ISO-8601 formatted timestamp string specifying the last date the system configured feeds were updated.
 `feeds.data` | `Dictionary<String, String>` | Dictionary representing the feeds configured on the system.
 `sysapi.lastUpdatedTimestamp` | `DateTime` | ISO-8601 formatted timestamp string specifying the last date the system sysapi data was updated.
