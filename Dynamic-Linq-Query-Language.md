@@ -103,6 +103,19 @@ Base Type | Example | Description
 `List` | `x.Any(expr)` | Checks whether a list contains any elements that match a specified condition. The condition is given as a Boolean filter expression, `expr`.
 `List` | `x.All(expr)` | Checks whether all elements in a list match a specified condition. The condition is given as a Boolean filter expression, `expr`.
 
+### Type Conversion
+
+[The .NET `Convert` API](https://learn.microsoft.com/en-us/dotnet/api/system.convert) is supported for explicit
+conversion between data types. These methods will throw if the input data is not convertible, so they're not
+suitable for many use cases. Some SystemLink Enterprise back-ends provide a `SafeConvert.ToDecimal` implementation, which will return
+`null` on non-convertible inputs.
+
+Support for `SafeConvert.ToDecimal`:
+
+Service      | Version | Comments
+---          | ---     | ---
+TestMonitor  | SystemLink Enterprise 2023-10  | `query-results` version 4
+
 ## Constants
 
 Constant values are supported within queries. The following constants are supported in filter expressions.
