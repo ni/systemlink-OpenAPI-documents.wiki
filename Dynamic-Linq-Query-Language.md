@@ -171,6 +171,29 @@ Good:
 keywords.Contains("123")
 ```
 
+### Comparing keys and values in nested collections
+
+Nested collections like `data.parameters` in the TestMonitor steps API do not support the full set of Dynamic Linq expressions.
+
+In many cases, `!string.IsNullOrEmpty(it[<key>])` can be used instead of `ContainsKey`. Note that `string.IsNullOrEmpty` will match: missing keys, null values, and empty string values. `!string.IsNullOrEmpty` will match everything else.
+
+`Contains` and `!Contains` can be used to compare against values in the `data.parameters` dictionaries. Neither `Contains` nor `!Contains` will match missing keys.
+
+Not supported:
+```
+data.parameters(it.ContainsKey("measurement"))
+data.parameters(p => string.IsNullOrEmpty(p["measurement"])
+data.parameters(p => p["measurement"].Contains("substring"))
+```
+
+Good:
+```
+data.parameters(string.IsNullOrEmpty(it["measurement"])
+data.parameters(!string.IsNullOrEmpty(it["measurement"])
+data.parameters(it["measurement"].Contains("substring"))
+data.parameters(!it["measurement"].Contains("substring"))
+
+```
 
 ## Asset Performance Management
 
