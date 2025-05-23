@@ -359,7 +359,7 @@ Property | Type | Description
 `updatedAt` | `DateTime` | ISO-8601 formatted timestamp specifying when the result was last updated.
 `programName` | `String` | String representing the name of the test program which was executed to produce this result.
 `systemId` | `String` | String representing the ID of the system on which this test was executed.
-`systemAlias` | `String` | The Systems Management alias of the system referred to by `systemId`. This property only supports comparison operators, such as ==, !=, and >. Methods such as Contains() or Any() are not supported.
+`systemAlias` | `String` | **(Not available in SystemLink Enterprise)** The Systems Management alias of the system referred to by `systemId`. This property only supports comparison operators, such as ==, !=, and >. Methods such as Contains() or Any() are not supported.
 `hostName` | `String` | String representing the host name of the system on which this test was executed.
 `operator` | `String` | String representing the operator of the test result.
 `serialNumber` | `String` | String representing the serial number of the UUT.
