@@ -342,6 +342,9 @@ Property | Type | Description
 `keywords` | `String[]` | Array of user-defined metadata strings associated with the product.
 `properties` | `Dictionary<String, String>` | Dictionary of string key-value pairs of user-defined metadata associated with the product.
 `fileIds` | `String[]` | An array of string which represent files attached to this product.
+`updatedWithin` | `TimeSpan` | A span of time indicating the difference between when this product was last updated (`updatedAt`) and the current server time.
+`workspace` | `String` | **(SystemLink Enterprise Only)** The ID of the workspace to which the product belongs to.
+`workspaceName` | `String` | **(SystemLink Enterprise Only)** The name of the workspace to which the product belongs to. This property only supports comparison operators, such as ==, !=, and >. Methods such as Contains() or Any() are not supported.
 
 ### Results
 
@@ -367,6 +370,7 @@ Property | Type | Description
 `keywords` | `String[]` | Array of user-defined metadata strings associated with the result.
 `properties` | `Dictionary<String, String>` | Dictionary of string key-value pairs of user-defined metadata associated with the result.
 `fileIds` | `String[]` | An array of string which represent files attached to this test result.
+`dataTableIds` | `String[]` | **(SystemLink Enterprise Only)** An array of string which represent data tables attached to this test result.
 `startedWithin` | `TimeSpan` | A span of time indicating the difference between when this test started (`startedAt`) and the current server time.
 `updatedWithin` | `TimeSpan` | A span of time indicating the difference between when this test was last updated (`updatedAt`) and the current server time.
 `workspace` | `String` | The ID of the workspace to which the result belongs to.
@@ -384,6 +388,7 @@ Property | Type | Description
 `parentId` | `String` | The `stepId` of this step's parent.
 `resultId` | `String` | The `id` of this step's associated result.
 `path` | `String` | String containing the `name` fields for all ancestor steps, separated by dots.
+`pathIds` | `String[]` | Array of `stepId` fields for all ancestor steps.
 `status.statusType` | `Enum` | String enumeration representing the current state of the test step. Possible values are Looping, Skipped, Custom, Done, Passed, Failed, Running, Waiting, Terminated, Errored, and TimedOut.
 `status.statusName` | `String` | A custom display name string describing the status of the test step.
 `totalTimeInSeconds` | `Double` | The total time, in seconds, that the step took to execute.
@@ -399,6 +404,18 @@ Property | Type | Description
 `hasChildren` | `Boolean` | Boolean indicating whether the step has child steps.
 `keywords` | `String[]` | **(SystemLink Enterprise Only)** Array of user-defined metadata strings associated with the step.
 `properties` | `Dictionary<String, String>` | **(SystemLink Enterprise Only)** Dictionary of string key-value pairs of user-defined metadata associated with the step.
+`workspace` | `String` | **(SystemLink Enterprise Only)** The ID of the workspace to which the result belongs to.
+`workspaceName` | `String` | **(SystemLink Enterprise Only)** The name of the workspace to which the result belongs to. This property only supports comparison operators, such as ==, !=, and >. Methods such as Contains() or Any() are not supported.
+
+### Paths
+
+The following properties are valid in path filter expressions passed to Test Monitor:
+Property | Type | Description
+---- | ---- | ----
+`id` | `String` | String representing the ID of the path.
+`programName` | `String` | String representing the name of the test program which was executed to produce this path.
+`partNumber` | `String` | String representing the part number of the device under test.
+`path` | `String` | String representing the path of the test program.
 ### Constants
 
 The following constants are valid in any filter expression passed to Test Monitor:
